@@ -13,54 +13,54 @@
       href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"
     />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap");
 
       :root {
-        --bg: #162032;
-        --bg-elevated: #1e293b;
-        --bg-card: rgba(30, 41, 59, 0.85);
-        --bg-card-hover: rgba(39, 53, 74, 0.96);
+        --bg: #1e293b;
+        --bg-elevated: #273449;
+        --bg-card: rgba(39, 52, 73, 0.92);
+        --bg-card-hover: rgba(48, 63, 88, 0.98);
         --border: rgba(148, 163, 184, 0.2);
         --border-strong: rgba(148, 163, 184, 0.36);
         --text-primary: #f8fafc;
         --text-secondary: #cbd5e1;
         --text-muted: #94a3b8;
 
-        --accent-ai: #818cf8;
-        --accent-ai-glow: rgba(129, 140, 248, 0.2);
-        --accent-leaf: #34d399;
-        --accent-leaf-dk: #10b981;
-        --accent-leaf-glow: rgba(52, 211, 153, 0.16);
-        --accent-amber: #fbbf24;
+        --accent-ai: #6366f1;
+        --accent-ai-glow: rgba(99, 102, 241, 0.16);
+        --accent-leaf: #10b981;
+        --accent-leaf-dk: #059669;
+        --accent-leaf-glow: rgba(16, 185, 129, 0.14);
+        --accent-amber: #f59e0b;
 
-        --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-        --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+        --font-display: "Sora", system-ui, -apple-system, sans-serif;
+        --font-body: "Inter", system-ui, -apple-system, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
         --header-height: 70px;
         --radius-sm: 10px;
-        --radius-md: 16px;
-        --radius-lg: 22px;
-        --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.22);
+        --radius-md: 14px;
+        --radius-lg: 18px;
+        --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.18);
       }
 
       [data-theme="light"] {
-        --bg: #f4f7fb;
-        --bg-elevated: #ffffff;
-        --bg-card: rgba(255, 255, 255, 0.92);
-        --bg-card-hover: #ffffff;
-        --border: rgba(15, 23, 42, 0.1);
-        --border-strong: rgba(15, 23, 42, 0.22);
+        --bg: #dce3ec;
+        --bg-elevated: #eaedf3;
+        --bg-card: rgba(242, 245, 249, 0.96);
+        --bg-card-hover: #f8fafc;
+        --border: rgba(15, 23, 42, 0.13);
+        --border-strong: rgba(15, 23, 42, 0.24);
         --text-primary: #0f172a;
-        --text-secondary: #475569;
-        --text-muted: #64748b;
-        --accent-ai: #4f46e5;
-        --accent-ai-glow: rgba(79, 70, 229, 0.11);
-        --accent-leaf: #059669;
-        --accent-leaf-dk: #047857;
-        --accent-leaf-glow: rgba(5, 150, 105, 0.12);
-        --accent-amber: #d97706;
-        --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --accent-ai: #4338ca;
+        --accent-ai-glow: rgba(67, 56, 202, 0.1);
+        --accent-leaf: #047857;
+        --accent-leaf-dk: #065f46;
+        --accent-leaf-glow: rgba(4, 120, 87, 0.1);
+        --accent-amber: #b45309;
+        --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.08);
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -75,27 +75,9 @@
         transition: background-color 0.25s ease, color 0.25s ease;
       }
 
-      .bg-grid {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: -2;
-        background-image:
-          linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-        background-size: 48px 48px;
-        mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
-      }
-
+      .bg-grid,
       .cursor-glow {
-        position: fixed;
-        width: 520px;
-        height: 520px;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: -1;
-        transform: translate(-50%, -50%);
-        background: radial-gradient(circle, var(--accent-ai-glow) 0%, transparent 65%);
+        display: none;
       }
 
       .scroll-progress {
@@ -124,7 +106,7 @@
         background: rgba(22, 32, 50, 0.84);
         border-bottom: 1px solid var(--border);
       }
-      [data-theme="light"] .header { background: rgba(244, 247, 251, 0.88); }
+      [data-theme="light"] .header { background: rgba(220, 227, 236, 0.9); }
 
       .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
       .nav_logo { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
