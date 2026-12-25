@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,21 +16,21 @@
       @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
       :root {
-        --bg: #070b12;
-        --bg-elevated: #0d131f;
-        --bg-card: rgba(16, 23, 36, 0.78);
-        --bg-card-hover: rgba(22, 32, 49, 0.92);
-        --border: rgba(148, 163, 184, 0.14);
-        --border-strong: rgba(148, 163, 184, 0.28);
-        --text-primary: #f1f5f9;
-        --text-secondary: #94a3b8;
-        --text-muted: #64748b;
+        --bg: #162032;
+        --bg-elevated: #1e293b;
+        --bg-card: rgba(30, 41, 59, 0.85);
+        --bg-card-hover: rgba(39, 53, 74, 0.96);
+        --border: rgba(148, 163, 184, 0.2);
+        --border-strong: rgba(148, 163, 184, 0.36);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
 
         --accent-ai: #818cf8;
-        --accent-ai-glow: rgba(129, 140, 248, 0.22);
+        --accent-ai-glow: rgba(129, 140, 248, 0.2);
         --accent-leaf: #34d399;
         --accent-leaf-dk: #10b981;
-        --accent-leaf-glow: rgba(52, 211, 153, 0.18);
+        --accent-leaf-glow: rgba(52, 211, 153, 0.16);
         --accent-amber: #fbbf24;
 
         --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
@@ -41,21 +41,21 @@
         --radius-sm: 10px;
         --radius-md: 16px;
         --radius-lg: 22px;
-        --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.35);
+        --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.22);
       }
 
       [data-theme="light"] {
-        --bg: #f6f9f7;
+        --bg: #f4f7fb;
         --bg-elevated: #ffffff;
-        --bg-card: rgba(255, 255, 255, 0.9);
+        --bg-card: rgba(255, 255, 255, 0.92);
         --bg-card-hover: #ffffff;
         --border: rgba(15, 23, 42, 0.1);
-        --border-strong: rgba(15, 23, 42, 0.2);
+        --border-strong: rgba(15, 23, 42, 0.22);
         --text-primary: #0f172a;
         --text-secondary: #475569;
         --text-muted: #64748b;
         --accent-ai: #4f46e5;
-        --accent-ai-glow: rgba(79, 70, 229, 0.12);
+        --accent-ai-glow: rgba(79, 70, 229, 0.11);
         --accent-leaf: #059669;
         --accent-leaf-dk: #047857;
         --accent-leaf-glow: rgba(5, 150, 105, 0.12);
@@ -121,10 +121,10 @@
         z-index: 150;
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        background: rgba(7, 11, 18, 0.78);
+        background: rgba(22, 32, 50, 0.84);
         border-bottom: 1px solid var(--border);
       }
-      [data-theme="light"] .header { background: rgba(246, 249, 247, 0.85); }
+      [data-theme="light"] .header { background: rgba(244, 247, 251, 0.88); }
 
       .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
       .nav_logo { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
@@ -172,10 +172,25 @@
 
       .hero { padding-top: calc(var(--header-height) + 3.2rem); padding-bottom: 2.5rem; }
       .hero-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 2.2rem; align-items: center; }
+      .hero-profile { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.15rem; }
+      .hero-avatar {
+        width: 82px; height: 82px; border-radius: 50%; object-fit: cover; object-position: top center;
+        border: 3px solid var(--accent-ai); box-shadow: 0 10px 26px var(--accent-ai-glow); flex-shrink: 0;
+      }
       .status-pill {
         display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.85rem; border-radius: 999px;
-        border: 1px solid rgba(52, 211, 153, 0.3); background: var(--accent-leaf-glow);
-        color: var(--accent-leaf); font-family: var(--font-mono); font-size: 0.76rem; margin-bottom: 1.2rem;
+        border: 1px solid rgba(5, 150, 105, 0.28); background: var(--accent-leaf-glow);
+        color: var(--accent-leaf); font-family: var(--font-mono); font-size: 0.76rem; margin-bottom: 0;
+      }
+      .prototype-card {
+        margin: 0 0 2rem; background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);
+      }
+      .prototype-card img { width: 100%; max-height: 440px; object-fit: cover; display: block; }
+      .prototype-caption {
+        padding: 0.95rem 1.35rem; display: flex; flex-wrap: wrap; justify-content: space-between;
+        align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);
+        border-top: 1px solid var(--border);
       }
       .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-leaf); animation: pulse 2s infinite; }
       @keyframes pulse {
@@ -371,9 +386,17 @@
       <section class="hero container" id="home">
         <div class="hero-grid">
           <div class="reveal visible">
-            <div class="status-pill">
-              <span class="pulse-dot"></span>
-              <span>Open to Software &amp; AI Engineering Roles</span>
+            <div class="hero-profile">
+              <img src="assets/profile.jpg" alt="Vigneshkumar V" class="hero-avatar" />
+              <div>
+                <div class="status-pill">
+                  <span class="pulse-dot"></span>
+                  <span>Open to Software &amp; AI Engineering Roles</span>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem; font-weight: 500;">
+                  Vigneshkumar V · Villupuram, Tamil Nadu
+                </div>
+              </div>
             </div>
 
             <h1 class="hero-title">
@@ -504,6 +527,17 @@
             </div>
           </div>
         </div>
+
+        <figure class="prototype-card reveal">
+          <img
+            src="assets/vertical-farming-output.jpg"
+            alt="Indoor Vertical Farming System hardware prototype with live sensor dashboards"
+          />
+          <figcaption class="prototype-caption">
+            <span><strong>Hardware &amp; Live Dashboard Output:</strong> Automated Indoor Vertical Farming System prototype with real-time telemetry</span>
+            <span class="tag">1st Place · ₹10,000 Award (50 Teams)</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="section container" id="growfarm">
@@ -584,6 +618,17 @@
             </div>
           </div>
         </div>
+
+        <figure class="prototype-card reveal">
+          <img
+            src="assets/vertical-farming-output.jpg"
+            alt="Indoor Vertical Farming System hardware prototype with live sensor dashboards"
+          />
+          <figcaption class="prototype-caption">
+            <span><strong>Hardware &amp; Live Dashboard Output:</strong> Automated Indoor Vertical Farming System prototype with real-time telemetry</span>
+            <span class="tag">1st Place · ₹10,000 Award (50 Teams)</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="section container" id="projects">
@@ -668,6 +713,17 @@
             </div>
           </div>
         </div>
+
+        <figure class="prototype-card reveal">
+          <img
+            src="assets/vertical-farming-output.jpg"
+            alt="Indoor Vertical Farming System hardware prototype with live sensor dashboards"
+          />
+          <figcaption class="prototype-caption">
+            <span><strong>Hardware &amp; Live Dashboard Output:</strong> Automated Indoor Vertical Farming System prototype with real-time telemetry</span>
+            <span class="tag">1st Place · ₹10,000 Award (50 Teams)</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="section container" id="contact">
@@ -869,14 +925,14 @@
 
       const themeBtn = document.getElementById("theme_toggle");
       const themeIcon = document.getElementById("theme_icon");
-      const savedTheme = localStorage.getItem("vk_theme") || "dark";
+      const savedTheme = localStorage.getItem("vk_theme_v2") || "light";
       document.documentElement.setAttribute("data-theme", savedTheme);
       if (themeIcon) themeIcon.textContent = savedTheme === "dark" ? "☀️" : "🌙";
       if (themeBtn) {
         themeBtn.addEventListener("click", () => {
           const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", next);
-          localStorage.setItem("vk_theme", next);
+          localStorage.setItem("vk_theme_v2", next);
           if (themeIcon) themeIcon.textContent = next === "dark" ? "☀️" : "🌙";
         });
       }
