@@ -8,18 +8,332 @@
       content="Vigneshkumar V — Software & Agentic AI Engineer building local LLMs with tool calling, full-stack web apps, and IoT automation systems like GrowFarmVerti."
     />
     <title>Vigneshkumar V | AI, Full-Stack &amp; IoT Portfolio</title>
-    <link rel="stylesheet" href="port.css" />
     <link
       rel="stylesheet"
       href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"
     />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+      :root {
+        --bg: #070b12;
+        --bg-elevated: #0d131f;
+        --bg-card: rgba(16, 23, 36, 0.78);
+        --bg-card-hover: rgba(22, 32, 49, 0.92);
+        --border: rgba(148, 163, 184, 0.14);
+        --border-strong: rgba(148, 163, 184, 0.28);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+
+        --accent-ai: #818cf8;
+        --accent-ai-glow: rgba(129, 140, 248, 0.22);
+        --accent-leaf: #34d399;
+        --accent-leaf-dk: #10b981;
+        --accent-leaf-glow: rgba(52, 211, 153, 0.18);
+        --accent-amber: #fbbf24;
+
+        --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+        --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+        --header-height: 70px;
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 22px;
+        --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.35);
+      }
+
+      [data-theme="light"] {
+        --bg: #f6f9f7;
+        --bg-elevated: #ffffff;
+        --bg-card: rgba(255, 255, 255, 0.9);
+        --bg-card-hover: #ffffff;
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --accent-ai: #4f46e5;
+        --accent-ai-glow: rgba(79, 70, 229, 0.12);
+        --accent-leaf: #059669;
+        --accent-leaf-dk: #047857;
+        --accent-leaf-glow: rgba(5, 150, 105, 0.12);
+        --accent-amber: #d97706;
+        --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 20px); }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background-color: var(--bg);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      .bg-grid {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -2;
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+      }
+
+      .cursor-glow {
+        position: fixed;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, var(--accent-ai-glow) 0%, transparent 65%);
+      }
+
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        z-index: 200;
+        background: linear-gradient(90deg, var(--accent-ai), var(--accent-leaf));
+      }
+
+      a { color: inherit; text-decoration: none; }
+      ul { margin: 0; padding: 0; list-style: none; }
+      .container { width: min(1160px, calc(100% - 2.5rem)); margin-inline: auto; }
+
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--header-height);
+        z-index: 150;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: rgba(7, 11, 18, 0.78);
+        border-bottom: 1px solid var(--border);
+      }
+      [data-theme="light"] .header { background: rgba(246, 249, 247, 0.85); }
+
+      .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+      .nav_logo { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+      .logo-mark {
+        width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+        font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: #fff;
+        background: linear-gradient(135deg, var(--accent-ai), var(--accent-leaf-dk));
+        box-shadow: 0 6px 20px var(--accent-ai-glow);
+      }
+
+      .nav_list { display: flex; align-items: center; gap: 1.5rem; }
+      .nav_link { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); position: relative; padding-block: 0.35rem; transition: color 0.2s ease; }
+      .nav_link:hover, .nav_link.active { color: var(--text-primary); }
+      .nav_link.active::after {
+        content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px; border-radius: 99px;
+        background: linear-gradient(90deg, var(--accent-ai), var(--accent-leaf));
+      }
+
+      .nav_actions { display: flex; align-items: center; gap: 0.6rem; }
+      .icon-btn {
+        display: inline-flex; align-items: center; gap: 0.4rem; height: 38px; padding: 0 0.75rem;
+        border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card);
+        color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; transition: all 0.2s ease;
+      }
+      .icon-btn:hover { color: var(--text-primary); border-color: var(--border-strong); transform: translateY(-1px); }
+      .kbd-hint { padding: 0.1rem 0.35rem; border-radius: 5px; background: rgba(148, 163, 184, 0.14); font-size: 0.7rem; }
+      .nav_toggle { display: none; font-size: 1.35rem; background: none; border: none; color: var(--text-primary); cursor: pointer; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        padding: 0.78rem 1.35rem; border-radius: 12px; font-weight: 600; font-size: 0.92rem;
+        cursor: pointer; border: 1px solid transparent; transition: all 0.22s ease;
+      }
+      .btn-primary { color: #fff; background: linear-gradient(135deg, #4f46e5, #059669); box-shadow: 0 10px 28px rgba(79, 70, 229, 0.25); }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(5, 150, 105, 0.3); }
+      .btn-secondary { background: var(--bg-card); border-color: var(--border); color: var(--text-primary); }
+      .btn-secondary:hover { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-2px); }
+      .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.82rem; border-radius: 9px; }
+
+      .section { padding: 5.5rem 0 2.5rem; }
+      .section-header { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 2.25rem; }
+      .section-eyebrow { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-leaf); }
+      .section-title { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.025em; margin: 0; }
+      .section-subtitle { color: var(--text-secondary); max-width: 64ch; margin: 0; }
+
+      .hero { padding-top: calc(var(--header-height) + 3.2rem); padding-bottom: 2.5rem; }
+      .hero-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 2.2rem; align-items: center; }
+      .status-pill {
+        display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.85rem; border-radius: 999px;
+        border: 1px solid rgba(52, 211, 153, 0.3); background: var(--accent-leaf-glow);
+        color: var(--accent-leaf); font-family: var(--font-mono); font-size: 0.76rem; margin-bottom: 1.2rem;
+      }
+      .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-leaf); animation: pulse 2s infinite; }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+        70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+      }
+
+      .hero-title { font-family: var(--font-display); font-size: clamp(2.35rem, 4.7vw, 3.7rem); line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 1rem; }
+      .gradient-text { background: linear-gradient(120deg, var(--accent-ai), var(--accent-leaf)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero-typing { font-family: var(--font-mono); font-size: 1rem; color: var(--accent-ai); min-height: 1.6em; margin-bottom: 1rem; }
+      .hero-desc { color: var(--text-secondary); font-size: 1.02rem; max-width: 58ch; margin: 0 0 1.6rem; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.8rem; }
+      .hero-socials { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+      .social-chip {
+        display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border-radius: 10px;
+        border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); font-size: 0.84rem; transition: all 0.2s ease;
+      }
+      .social-chip:hover { color: var(--text-primary); border-color: var(--accent-ai); transform: translateY(-2px); }
+
+      .terminal-card {
+        background: #0a0f1a; border: 1px solid rgba(129, 140, 248, 0.28); border-radius: var(--radius-lg);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); overflow: hidden; color: #e2e8f0;
+      }
+      .terminal-header {
+        display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1rem;
+        background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      }
+      .terminal-dots { display: flex; gap: 0.42rem; }
+      .terminal-dots span { width: 11px; height: 11px; border-radius: 50%; }
+      .terminal-dots span:nth-child(1) { background: #ef4444; }
+      .terminal-dots span:nth-child(2) { background: #f59e0b; }
+      .terminal-dots span:nth-child(3) { background: #22c55e; }
+      .terminal-title { font-family: var(--font-mono); font-size: 0.76rem; color: #94a3b8; }
+      .terminal-body { padding: 1rem 1.1rem; font-family: var(--font-mono); font-size: 0.82rem; height: 295px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem; }
+      .term-line { line-height: 1.5; word-break: break-word; }
+      .term-prompt { color: #34d399; }
+      .term-tool { color: #818cf8; font-size: 0.76rem; }
+      .term-muted { color: #94a3b8; }
+      .terminal-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.65rem 1rem 0.35rem; border-top: 1px solid rgba(148, 163, 184, 0.1); background: rgba(15, 23, 42, 0.55); }
+      .term-chip {
+        font-family: var(--font-mono); font-size: 0.72rem; padding: 0.28rem 0.6rem; border-radius: 6px;
+        border: 1px solid rgba(129, 140, 248, 0.28); background: rgba(129, 140, 248, 0.1); color: #c7d2fe; cursor: pointer;
+      }
+      .term-chip:hover { background: rgba(129, 140, 248, 0.24); color: #fff; }
+      .terminal-input-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem 0.85rem; background: rgba(15, 23, 42, 0.55); }
+      .terminal-input { flex: 1; background: transparent; border: none; outline: none; color: #f8fafc; font-family: var(--font-mono); font-size: 0.82rem; }
+
+      .metrics-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 2.4rem; }
+      .metric-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.1rem 1.15rem; backdrop-filter: blur(12px); }
+      .metric-val { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; color: var(--text-primary); }
+      .metric-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.2rem; }
+
+      .two-col { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.6rem; }
+      .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-card); }
+      .edu-item { padding-left: 1rem; border-left: 2px solid var(--accent-ai); margin-top: 1.1rem; }
+      .edu-item h4 { margin: 0 0 0.2rem; font-family: var(--font-display); }
+      .edu-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+      .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.85rem; }
+      .exp-role { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin: 0; }
+      .exp-company { color: var(--accent-leaf); font-weight: 600; }
+      .exp-list { display: grid; gap: 0.65rem; color: var(--text-secondary); font-size: 0.94rem; }
+      .exp-list li { position: relative; padding-left: 1.2rem; }
+      .exp-list li::before { content: "▹"; position: absolute; left: 0; color: var(--accent-leaf); }
+
+      .growfarm-spotlight {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(79, 70, 229, 0.08));
+        border: 1px solid rgba(52, 211, 153, 0.32); border-radius: var(--radius-lg); padding: 1.8rem;
+        display: grid; grid-template-columns: 1fr 1.05fr; gap: 1.8rem; align-items: center; margin-bottom: 2rem;
+      }
+      .award-badge {
+        display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.8rem; border-radius: 999px;
+        background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35);
+        color: var(--accent-amber); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; margin-bottom: 0.9rem;
+      }
+      .crop-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+      .crop-pill {
+        padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--bg-elevated); color: var(--text-secondary); font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      }
+      .crop-pill.active, .crop-pill:hover { background: var(--accent-leaf-dk); border-color: var(--accent-leaf); color: #fff; }
+      .telemetry-panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+      .telemetry-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-leaf); }
+      .telemetry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+      .sensor-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem; }
+      .sensor-name { font-size: 0.76rem; color: var(--text-muted); }
+      .sensor-value { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; margin-top: 0.15rem; }
+      .motor-bars { display: grid; gap: 0.55rem; }
+      .motor-row { display: grid; grid-template-columns: 135px 1fr 42px; align-items: center; gap: 0.65rem; font-size: 0.78rem; color: var(--text-secondary); }
+      .motor-track { height: 7px; border-radius: 99px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+      .motor-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent-leaf-dk), var(--accent-leaf)); transition: width 0.4s ease; }
+
+      .filter-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; }
+      .filter-btn { padding: 0.48rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); font-size: 0.84rem; font-weight: 500; cursor: pointer; }
+      .filter-btn.active, .filter-btn:hover { background: var(--accent-ai); border-color: var(--accent-ai); color: #fff; }
+      .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+      .project-card {
+        display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.4rem;
+        transition: transform 0.22s ease, border-color 0.22s ease;
+      }
+      .project-card:hover { transform: translateY(-4px); border-color: var(--accent-ai); }
+      .project-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+      .project-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 1.2rem; background: var(--accent-ai-glow); color: var(--accent-ai); }
+      .star-badge { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-amber); padding: 0.22rem 0.55rem; border-radius: 999px; background: rgba(251, 191, 36, 0.12); }
+      .project-title { font-family: var(--font-display); font-size: 1.15rem; margin: 0.65rem 0 0.4rem; }
+      .project-desc { font-size: 0.9rem; color: var(--text-secondary); margin: 0; }
+      .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .tag { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.22rem 0.55rem; border-radius: 6px; background: rgba(148, 163, 184, 0.11); color: var(--text-secondary); }
+      .project-links { display: flex; gap: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; }
+      .project-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent-ai); }
+
+      .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+      .skill-group-title { font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+      .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .skill-pill { font-size: 0.84rem; padding: 0.38rem 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-primary); }
+
+      .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+      .cert-item { display: flex; align-items: flex-start; gap: 0.85rem; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-elevated); }
+      .cert-badge { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-leaf-glow); color: var(--accent-leaf); flex-shrink: 0; }
+
+      .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.6rem; }
+      .contact-info-list { display: grid; gap: 0.9rem; margin-top: 1.2rem; }
+      .contact-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-elevated); }
+      .form-grid { display: grid; gap: 0.95rem; }
+      .form-input { width: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-primary); font-family: var(--font-body); font-size: 0.94rem; outline: none; }
+      .form-input:focus { border-color: var(--accent-ai); }
+
+      .toast {
+        position: fixed; bottom: 1.5rem; right: 1.5rem; padding: 0.8rem 1.2rem; border-radius: 12px;
+        background: #0f172a; color: #fff; border: 1px solid var(--accent-leaf); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        font-size: 0.88rem; opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease; z-index: 300;
+      }
+      .toast.show { opacity: 1; transform: translateY(0); }
+
+      .footer { margin-top: 4rem; padding: 2.5rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      @media (max-width: 960px) {
+        .hero-grid, .two-col, .growfarm-spotlight, .contact-grid { grid-template-columns: 1fr; }
+        .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+        .projects-grid, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 720px) {
+        .nav_menu { position: fixed; top: var(--header-height); right: -100%; width: min(290px, 82%); height: calc(100vh - var(--header-height)); background: var(--bg-elevated); border-left: 1px solid var(--border); padding: 2rem 1.5rem; transition: right 0.3s ease; }
+        .nav_menu.show { right: 0; }
+        .nav_list { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+        .nav_toggle { display: inline-flex; }
+        .projects-grid, .skills-grid, .cert-grid { grid-template-columns: 1fr; }
+      }
+    </style>
   </head>
   <body>
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="cursor-glow" id="cursor_glow" aria-hidden="true"></div>
     <div class="scroll-progress" id="scroll_progress" aria-hidden="true"></div>
 
-    <!-- Header -->
     <header class="header">
       <nav class="nav container">
         <a href="#home" class="nav_logo">
@@ -39,38 +353,21 @@
         </div>
 
         <div class="nav_actions">
-          <button
-            type="button"
-            class="icon-btn"
-            id="focus_terminal_btn"
-            title="Jump to Jarvis Terminal (Ctrl+K)"
-          >
-            <i class="bx bx-terminal"></i>
-            <span>Jarvis</span>
+          <button type="button" class="icon-btn" id="focus_terminal_btn" title="Jump to Jarvis Terminal (Ctrl+K)">
+            <span>&gt;_ Jarvis</span>
             <span class="kbd-hint">Ctrl+K</span>
           </button>
-          <button
-            type="button"
-            class="icon-btn"
-            id="theme_toggle"
-            aria-label="Toggle color theme"
-          >
-            <i class="bx bx-sun" id="theme_icon"></i>
+          <button type="button" class="icon-btn" id="theme_toggle" aria-label="Toggle color theme">
+            <span id="theme_icon">☀️</span>
           </button>
-          <button
-            type="button"
-            class="nav_toggle"
-            id="nav_toggle"
-            aria-label="Open navigation menu"
-          >
-            <i class="bx bx-menu-alt-right"></i>
+          <button type="button" class="nav_toggle" id="nav_toggle" aria-label="Open navigation menu">
+            ☰
           </button>
         </div>
       </nav>
     </header>
 
     <main>
-      <!-- Hero Section -->
       <section class="hero container" id="home">
         <div class="hero-grid">
           <div class="reveal visible">
@@ -94,58 +391,40 @@
             </p>
 
             <div class="hero-ctas">
-              <a href="#projects" class="btn btn-primary">
-                <i class="bx bx-rocket"></i> Explore Projects
+              <a href="#projects" class="btn btn-primary">Explore Projects</a>
+              <a href="https://growfarmverti.web.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Visit GrowFarmVerti
               </a>
-              <a
-                href="https://growfarmverti.web.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <i class="bx bx-leaf"></i> Visit GrowFarmVerti
-              </a>
-              <a href="#contact" class="btn btn-secondary">
-                <i class="bx bx-send"></i> Get in Touch
-              </a>
+              <a href="#contact" class="btn btn-secondary">Get in Touch</a>
             </div>
 
             <div class="hero-socials">
-              <a
-                href="https://github.com/Vickyscorpz"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-chip"
-              >
-                <i class="bx bxl-github"></i> GitHub (Vickyscorpz)
+              <a href="https://github.com/Vickyscorpz" target="_blank" rel="noopener noreferrer" class="social-chip">
+                GitHub (Vickyscorpz)
+              </a>
+              <a href="https://linkedin.com/in/vigneshkumarv07" target="_blank" rel="noopener noreferrer" class="social-chip">
+                LinkedIn
               </a>
               <a href="mailto:vigneshhkumarv@gmail.com" class="social-chip">
-                <i class="bx bx-envelope"></i> vigneshhkumarv@gmail.com
+                vigneshhkumarv@gmail.com
               </a>
               <a href="tel:+917397515263" class="social-chip">
-                <i class="bx bx-phone"></i> +91 7397515263
+                +91 7397515263
               </a>
             </div>
           </div>
 
-          <!-- Interactive Jarvis Agentic Terminal -->
           <div class="terminal-card reveal visible">
             <div class="terminal-header">
               <div class="terminal-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span class="terminal-title"
-                >jarvis-agent — qwen3:local · sqlite-memory</span
-              >
+              <span class="terminal-title">jarvis-agent — qwen3:local · sqlite-memory</span>
             </div>
 
             <div class="terminal-body" id="terminal_output">
-              <div class="term-line term-muted">
-                Jarvis Local Agent v2.0 initialized (Ollama + Whisper + SQLite).
-              </div>
-              <div class="term-line term-muted">
-                Click a prompt chip below or type <span class="term-prompt">help</span>:
-              </div>
+              <div class="term-line term-muted">Jarvis Local Agent v2.0 initialized (Ollama + Whisper + SQLite).</div>
+              <div class="term-line term-muted">Click a prompt chip below or type <span class="term-prompt">help</span>:</div>
             </div>
 
             <div class="terminal-chips" id="terminal_chips">
@@ -159,18 +438,11 @@
 
             <form class="terminal-input-row" id="terminal_form">
               <span class="term-prompt">vicky@jarvis:~$</span>
-              <input
-                type="text"
-                id="terminal_input"
-                class="terminal-input"
-                placeholder="Type a command (e.g., growfarm, jarvis, clear)..."
-                autocomplete="off"
-              />
+              <input type="text" id="terminal_input" class="terminal-input" placeholder="Type a command (e.g., growfarm, jarvis, clear)..." autocomplete="off" />
             </form>
           </div>
         </div>
 
-        <!-- Impact Metrics Strip -->
         <div class="metrics-strip reveal">
           <div class="metric-card">
             <div class="metric-val">8,000+</div>
@@ -195,14 +467,12 @@
         </div>
       </section>
 
-      <!-- Experience & Education Section -->
       <section class="section container" id="about">
         <div class="section-header reveal">
           <span class="section-eyebrow">01 / Experience &amp; Education</span>
           <h2 class="section-title">Engineering Impact &amp; Academic Foundation</h2>
           <p class="section-subtitle">
-            Hands-on production experience automating high-volume data pipelines
-            alongside strong computer science fundamentals.
+            Hands-on production experience automating high-volume data pipelines alongside strong computer science fundamentals.
           </p>
         </div>
 
@@ -216,21 +486,9 @@
               <span class="tag">Aug 2025 – Oct 2025</span>
             </div>
             <ul class="exp-list">
-              <li>
-                Automated large-scale data extraction across
-                <strong>8,000+ web sources</strong>, reducing collection time by
-                <strong>70%</strong>.
-              </li>
-              <li>
-                Developed Python scripts for cleaning, structuring, and
-                generating automated reports, cutting report generation time by
-                <strong>3 hours per cycle</strong>.
-              </li>
-              <li>
-                Streamlined the end-to-end data pipeline, reducing manual
-                processing effort by <strong>50%</strong> for faster downstream
-                delivery.
-              </li>
+              <li>Automated large-scale data extraction across <strong>8,000+ web sources</strong>, reducing collection time by <strong>70%</strong>.</li>
+              <li>Developed Python scripts for cleaning, structuring, and generating automated reports, cutting report generation time by <strong>3 hours per cycle</strong>.</li>
+              <li>Streamlined the end-to-end data pipeline, reducing manual processing effort by <strong>50%</strong> for faster downstream delivery.</li>
             </ul>
           </div>
 
@@ -238,46 +496,33 @@
             <h3 class="exp-role">Education</h3>
             <div class="edu-item">
               <h4>St. Joseph's College of Engineering, Chennai</h4>
-              <div class="edu-meta">
-                B.Tech Information Technology · Sep 2023 – May 2027 · CGPA: 8.33 / 10.00
-              </div>
+              <div class="edu-meta">B.Tech Information Technology · Sep 2023 – May 2027 · CGPA: 8.33 / 10.00</div>
             </div>
             <div class="edu-item">
               <h4>Rajshree Sugars Ramakrishna Vidyalaya Mat.Hr.Sec. School</h4>
-              <div class="edu-meta">
-                HSC 12th, Villupuram · Jun 2022 – Apr 2023 · 93.6%
-              </div>
+              <div class="edu-meta">HSC 12th, Villupuram · Jun 2022 – Apr 2023 · 93.6%</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- GrowFarmVerti Live Interactive Showcase -->
       <section class="section container" id="growfarm">
         <div class="section-header reveal">
           <span class="section-eyebrow">02 / Featured Live Platform</span>
           <h2 class="section-title">GrowFarmVerti — Indoor Vertical Farming</h2>
           <p class="section-subtitle">
-            "Your Kitchen. Your Farm. Your Harvest." — A full-stack IoT + Firebase
-            platform for automated indoor hydroponics, 24/7 monitoring, and daily
-            harvest buyback.
+            "Your Kitchen. Your Farm. Your Harvest." — A full-stack IoT + Firebase platform for automated indoor hydroponics, 24/7 monitoring, and daily harvest buyback.
           </p>
         </div>
 
         <div class="growfarm-spotlight reveal">
           <div>
-            <div class="award-badge">
-              <i class="bx bx-trophy"></i>
-              <span>1st Place &amp; ₹10,000 Cash Award (50 Teams)</span>
-            </div>
+            <div class="award-badge">🏆 1st Place &amp; ₹10,000 Cash Award (50 Teams)</div>
             <h3 style="font-family: var(--font-display); font-size: 1.55rem; margin: 0 0 0.7rem;">
               90% Less Water · 60% Less Manual Effort
             </h3>
             <p style="color: var(--text-secondary); margin: 0 0 1.1rem; font-size: 0.95rem;">
-              Built end-to-end from IoT hardware sensors (Temperature, Humidity,
-              PAR Light, Water Flow, Moisture) and REST APIs to a Firebase-hosted
-              control dashboard, space yield calculator, and harvest buyback
-              marketplace.
+              Built end-to-end from IoT hardware sensors (Temperature, Humidity, PAR Light, Water Flow, Moisture) and REST APIs to a Firebase-hosted control dashboard, space yield calculator, and harvest buyback marketplace.
             </p>
 
             <div class="crop-pills" id="crop_pills" role="tablist" aria-label="Crop telemetry presets">
@@ -289,34 +534,12 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-              <a
-                href="https://growfarmverti.web.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary btn-sm"
-              >
-                <i class="bx bx-link-external"></i> Open Live Web App
-              </a>
-              <a
-                href="https://growfarmverti.web.app/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"
-              >
-                <i class="bx bx-line-chart"></i> Live Dashboard
-              </a>
-              <a
-                href="https://github.com/Vickyscorpz/indoor-vertical-farming"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"
-              >
-                <i class="bx bxl-github"></i> IoT Repo (55 ★)
-              </a>
+              <a href="https://growfarmverti.web.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Live Web App</a>
+              <a href="https://growfarmverti.web.app/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live Dashboard</a>
+              <a href="https://github.com/Vickyscorpz/indoor-vertical-farming" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">IoT Repo (55 ★)</a>
             </div>
           </div>
 
-          <!-- Simulated Live Telemetry Widget mirroring growfarmverti.web.app/dashboard -->
           <div class="telemetry-panel">
             <div class="telemetry-top">
               <span id="gf_zone">Zone A — Leafy Greens</span>
@@ -363,14 +586,12 @@
         </div>
       </section>
 
-      <!-- Projects Section -->
       <section class="section container" id="projects">
         <div class="section-header reveal">
           <span class="section-eyebrow">03 / Selected Work</span>
           <h2 class="section-title">Projects &amp; Open-Source Builds</h2>
           <p class="section-subtitle">
-            Local AI voice agents, IoT automation hardware, and full-stack web
-            applications from my GitHub.
+            Local AI voice agents, IoT automation hardware, and full-stack web applications from my GitHub.
           </p>
         </div>
 
@@ -384,7 +605,6 @@
         <div class="projects-grid" id="projects_grid"></div>
       </section>
 
-      <!-- Skills & Certifications -->
       <section class="section container" id="skills">
         <div class="section-header reveal">
           <span class="section-eyebrow">04 / Technical Stack</span>
@@ -395,19 +615,17 @@
 
         <div class="cert-grid reveal" style="margin-top: 1.5rem;">
           <div class="card">
-            <h3 style="font-family: var(--font-display); margin: 0 0 1rem;">
-              Problem Solving &amp; DSA
-            </h3>
+            <h3 style="font-family: var(--font-display); margin: 0 0 1rem;">Problem Solving &amp; DSA</h3>
             <div style="display: grid; gap: 0.85rem;">
               <div class="cert-item">
-                <div class="cert-badge"><i class="bx bx-code-curly"></i></div>
+                <div class="cert-badge">🧩</div>
                 <div>
                   <strong>LeetCode — 190+ Problems Solved</strong>
                   <div class="edu-meta">Data Structures &amp; Algorithms</div>
                 </div>
               </div>
               <div class="cert-item">
-                <div class="cert-badge"><i class="bx bx-trophy"></i></div>
+                <div class="cert-badge">🏆</div>
                 <div>
                   <strong>Skillrack — 1,800+ Problems Solved</strong>
                   <div class="edu-meta">Core Algorithms &amp; Competitive Programming</div>
@@ -417,33 +635,31 @@
           </div>
 
           <div class="card">
-            <h3 style="font-family: var(--font-display); margin: 0 0 1rem;">
-              Certifications
-            </h3>
+            <h3 style="font-family: var(--font-display); margin: 0 0 1rem;">Certifications</h3>
             <div style="display: grid; gap: 0.7rem;">
               <div class="cert-item">
-                <div class="cert-badge"><i class="bx bx-award"></i></div>
+                <div class="cert-badge">🐍</div>
                 <div>
                   <strong>Python for Data Science (Elite Ranking)</strong>
                   <div class="edu-meta">NPTEL</div>
                 </div>
               </div>
               <div class="cert-item">
-                <div class="cert-badge"><i class="bx bx-award"></i></div>
+                <div class="cert-badge">☕</div>
                 <div>
                   <strong>Programming in Java (Elite Ranking)</strong>
                   <div class="edu-meta">NPTEL</div>
                 </div>
               </div>
               <div class="cert-item">
-                <div class="cert-badge"><i class="bx bx-cloud"></i></div>
+                <div class="cert-badge">☁️</div>
                 <div>
                   <strong>OCI 2025 Certified AI Foundations Associate</strong>
                   <div class="edu-meta">Oracle Cloud Infrastructure</div>
                 </div>
               </div>
               <div class="cert-item">
-                <div class="cert-badge"><i class="bx bx-network-chart"></i></div>
+                <div class="cert-badge">🌐</div>
                 <div>
                   <strong>Networking Basics</strong>
                   <div class="edu-meta">Cisco Networking Academy</div>
@@ -454,14 +670,12 @@
         </div>
       </section>
 
-      <!-- Contact Section -->
       <section class="section container" id="contact">
         <div class="section-header reveal">
           <span class="section-eyebrow">05 / Connect</span>
           <h2 class="section-title">Let's Build Something Meaningful</h2>
           <p class="section-subtitle">
-            Looking for Software Engineering, AI/Agentic AI, or Full-Stack
-            opportunities. Reach out directly or send a quick message below.
+            Looking for Software Engineering, AI/Agentic AI, or Full-Stack opportunities. Reach out directly or send a quick message below.
           </p>
         </div>
 
@@ -474,62 +688,31 @@
                   <div class="edu-meta">Email</div>
                   <strong>vigneshhkumarv@gmail.com</strong>
                 </div>
-                <button type="button" class="icon-btn copy-btn" data-copy="vigneshhkumarv@gmail.com">
-                  <i class="bx bx-copy"></i> Copy
-                </button>
+                <button type="button" class="icon-btn copy-btn" data-copy="vigneshhkumarv@gmail.com">Copy</button>
               </div>
               <div class="contact-item">
                 <div>
                   <div class="edu-meta">Phone</div>
                   <strong>+91 7397515263</strong>
                 </div>
-                <button type="button" class="icon-btn copy-btn" data-copy="+91 7397515263">
-                  <i class="bx bx-copy"></i> Copy
-                </button>
+                <button type="button" class="icon-btn copy-btn" data-copy="+91 7397515263">Copy</button>
               </div>
               <div class="contact-item">
                 <div>
                   <div class="edu-meta">Location</div>
                   <strong>Villupuram, Tamil Nadu, India</strong>
                 </div>
-                <a
-                  href="https://github.com/Vickyscorpz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="icon-btn"
-                >
-                  <i class="bx bxl-github"></i> GitHub
-                </a>
+                <a href="https://github.com/Vickyscorpz" target="_blank" rel="noopener noreferrer" class="icon-btn">GitHub</a>
               </div>
             </div>
           </div>
 
           <form class="card form-grid reveal" id="contact_form">
             <h3 style="font-family: var(--font-display); margin: 0;">Send a Message</h3>
-            <input
-              type="text"
-              id="contact_name"
-              class="form-input"
-              placeholder="Your Name"
-              required
-            />
-            <input
-              type="email"
-              id="contact_email"
-              class="form-input"
-              placeholder="Your Email"
-              required
-            />
-            <textarea
-              id="contact_message"
-              class="form-input"
-              rows="4"
-              placeholder="Tell me about the role, project, or collaboration..."
-              required
-            ></textarea>
-            <button type="submit" class="btn btn-primary">
-              <i class="bx bx-paper-plane"></i> Compose &amp; Send Email
-            </button>
+            <input type="text" id="contact_name" class="form-input" placeholder="Your Name" required />
+            <input type="email" id="contact_email" class="form-input" placeholder="Your Email" required />
+            <textarea id="contact_message" class="form-input" rows="4" placeholder="Tell me about the role, project, or collaboration..." required></textarea>
+            <button type="submit" class="btn btn-primary">Compose &amp; Send Email</button>
           </form>
         </div>
       </section>
@@ -537,20 +720,331 @@
 
     <footer class="footer">
       <div class="container">
-        <p style="margin: 0 0 0.35rem; font-weight: 600; color: var(--text-primary);">
-          Vigneshkumar V · Vickyscorpz
-        </p>
-        <p style="margin: 0;">
-          Built with HTML5, CSS3 &amp; Vanilla JS · Featuring Jarvis Terminal &amp;
-          GrowFarmVerti Telemetry
-        </p>
+        <p style="margin: 0 0 0.35rem; font-weight: 600; color: var(--text-primary);">Vigneshkumar V · Vickyscorpz</p>
+        <p style="margin: 0;">Built with HTML5, CSS3 &amp; Vanilla JS · Featuring Jarvis Terminal &amp; GrowFarmVerti Telemetry</p>
       </div>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="data.js"></script>
-    <script src="port.js"></script>
-    <script src="interactive.js"></script>
+    <script>
+      window.PORTFOLIO_DATA = {
+        profile: {
+          name: "Vigneshkumar V",
+          handle: "Vickyscorpz",
+          email: "vigneshhkumarv@gmail.com",
+          roles: [
+            "Agentic AI & Local LLM Builder",
+            "Full-Stack & IoT Systems Engineer",
+            "Web Data Extraction Engineer",
+            "B.Tech IT Undergraduate (8.33 CGPA)"
+          ]
+        },
+        growfarmCrops: {
+          lettuce: { zone: "Zone A — Leafy Greens", day: "Day 14 / 28 · On track", temp: "22.4°C", humidity: "68%", par: "412 µmol", flow: "2.3 L/m", buyback: "₹42", irrigation: 75, misting: 40, lights: 85 },
+          basil: { zone: "Zone A — Culinary Herbs", day: "Day 18 / 30 · Optimal", temp: "24.1°C", humidity: "64%", par: "465 µmol", flow: "2.1 L/m", buyback: "₹58", irrigation: 70, misting: 35, lights: 92 },
+          tomato: { zone: "Zone B — Fruiting", day: "Day 32 / 55 · Flowering", temp: "25.0°C", humidity: "60%", par: "540 µmol", flow: "2.8 L/m", buyback: "₹68", irrigation: 88, misting: 30, lights: 95 },
+          spinach: { zone: "Zone A — Fast Greens", day: "Day 11 / 24 · Thriving", temp: "20.8°C", humidity: "72%", par: "380 µmol", flow: "2.0 L/m", buyback: "₹35", irrigation: 68, misting: 52, lights: 78 },
+          microgreens: { zone: "Zone C — High-Density Tray", day: "Day 06 / 10 · Harvest Soon", temp: "21.5°C", humidity: "74%", par: "320 µmol", flow: "1.6 L/m", buyback: "₹72", irrigation: 60, misting: 78, lights: 72 }
+        },
+        projects: [
+          {
+            title: "Jarvis: Local Agentic AI Voice Assistant",
+            category: "ai",
+            icon: "🤖",
+            stars: "Local LLM",
+            description: "Fully local voice-activated AI agent with wake-word detection, Whisper STT, Piper TTS, tool calling (apps, web search, file reads), and SQLite embedding-based long-term memory with workspace-sandboxed file safety.",
+            tags: ["Python", "Ollama", "Qwen3", "Whisper", "Piper", "SQLite"],
+            github: "https://github.com/Vickyscorpz/jarvis"
+          },
+          {
+            title: "DynVoiceAssist — Animated AI Voice Orb",
+            category: "ai",
+            icon: "🎙️",
+            stars: "10 ★",
+            description: "Real-time AI voice assistant featuring a fluid animated orb UI powered by Anthropic Claude for natural conversational workflows.",
+            tags: ["Claude API", "Voice UI", "HTML5", "JavaScript"],
+            github: "https://github.com/Vickyscorpz/DynVoiceAssist"
+          },
+          {
+            title: "Indoor Vertical Farming System (IoT)",
+            category: "iot",
+            icon: "🌱",
+            stars: "55 ★",
+            description: "1st Place & ₹10,000 award-winning automated indoor vertical farming hardware + firmware system monitoring 5+ environmental sensors with automated irrigation and lighting.",
+            tags: ["C++", "IoT Sensors", "Automation", "REST API"],
+            github: "https://github.com/Vickyscorpz/indoor-vertical-farming"
+          },
+          {
+            title: "GrowFarmVerti Web & Buyback Platform",
+            category: "fullstack",
+            icon: "🌿",
+            stars: "Live App",
+            description: "Full-stack Firebase web platform featuring a 24/7 zone telemetry dashboard, crop-specific presets, motor overrides, space yield calculator, and daily harvest buyback marketplace.",
+            tags: ["Firebase", "REST API", "JavaScript", "SaaS UI"],
+            github: "https://github.com/Vickyscorpz/growfarmverti",
+            live: "https://growfarmverti.web.app/"
+          },
+          {
+            title: "Solar Irrigation Using Mobile App",
+            category: "iot",
+            icon: "☀️",
+            stars: "6 ★",
+            description: "Smart solar-powered agricultural irrigation controller paired with mobile monitoring to optimize water usage and remote pump scheduling.",
+            tags: ["C++", "IoT", "Solar", "Mobile Control"],
+            github: "https://github.com/Vickyscorpz/solar-irrigation-using-mobile-app"
+          },
+          {
+            title: "FlaskCancer — ML Prediction Web App",
+            category: "ai",
+            icon: "🧬",
+            stars: "2 ★",
+            description: "Python & Flask machine learning diagnostic web application serving predictive classification models through a clean web interface.",
+            tags: ["Python", "Flask", "Machine Learning", "HTML/CSS"],
+            github: "https://github.com/Vickyscorpz/FlaskCancer"
+          }
+        ],
+        skills: [
+          {
+            group: "AI & Agentic Systems",
+            icon: "🧠",
+            items: ["AI Agents & Tool Calling", "Local LLMs (Ollama, Llama, Qwen3)", "Groq API & Claude", "Whisper STT & Piper TTS", "Embedding Memory (SQLite)", "Google Antigravity & n8n"]
+          },
+          {
+            group: "Languages & Full Stack",
+            icon: "⚡",
+            items: ["Python", "Java", "HTML5 & CSS3", "JavaScript (ES6+)", "React.js", "Node.js & REST APIs"]
+          },
+          {
+            group: "Data, Cloud & Tools",
+            icon: "🛠️",
+            items: ["Web Data Extraction (8,000+ sources)", "MySQL & SQLite", "Firebase Hosting & Realtime DB", "Git & GitHub", "Figma & Postman", "IoT Telemetry & Automation"]
+          }
+        ],
+        terminalCommands: {
+          help: { tool: "[tool:list_commands]", lines: ["Available commands: about, experience, growfarm, jarvis, skills, certs, contact, clear"] },
+          about: { tool: "[tool:read_profile('Vigneshkumar V')]", lines: ["Vigneshkumar V — B.Tech IT @ St. Joseph's College of Engineering (2023–2027, CGPA 8.33/10).", "Focused on Agentic AI, local LLMs with tool calling & memory, full-stack web apps, and IoT automation."] },
+          experience: { tool: "[tool:query_memory('Datapatterns.ai')]", lines: ["Web Data Extraction Engineer @ Datapatterns.ai (Aug 2025 – Oct 2025)", "• Automated extraction across 8,000+ web sources (-70% collection time)", "• Built Python cleaning & reporting scripts (-3 hrs/cycle)", "• Streamlined end-to-end data pipeline (-50% manual effort)"] },
+          growfarm: { tool: "[tool:inspect_live('https://growfarmverti.web.app/')]", lines: ["GrowFarmVerti — 1st Place & ₹10,000 Award (out of 50 teams)!", "• Monitors 5+ real-time parameters (Temp, Humidity, PAR Light, Water Flow, Moisture)", "• 90% less water, 60% less manual effort, 24/7 Firebase dashboard + Harvest Buyback."] },
+          jarvis: { tool: "[tool:read_repo('Vickyscorpz/jarvis')]", lines: ["Jarvis: Local Agentic AI Voice Assistant (Python + Ollama + Qwen3 + SQLite)", "• Wake word + Whisper speech recognition + Piper voice output", "• Tool calling for apps, web search, and workspace-sandboxed file ops", "• Long-term semantic memory stored locally in SQLite."] },
+          skills: { tool: "[tool:get_skills()]", lines: ["Languages: Python, Java | Full Stack: React.js, Node.js, HTML5, CSS3, REST APIs", "AI/Agents: Ollama, Qwen, Llama, Groq API, Whisper, Tool Calling, n8n, Antigravity", "DSA: 190+ LeetCode | 1,800+ Skillrack problems solved."] },
+          certs: { tool: "[tool:list_certifications()]", lines: ["• Python for Data Science (Elite Ranking) — NPTEL", "• Programming in Java (Elite Ranking) — NPTEL", "• Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate", "• Networking Basics — Cisco Networking Academy"] },
+          contact: { tool: "[tool:get_contact()]", lines: ["Email: vigneshhkumarv@gmail.com | Phone: +91 7397515263", "GitHub: github.com/Vickyscorpz | Location: Villupuram, Tamil Nadu"] }
+        }
+      };
+
+      const data = window.PORTFOLIO_DATA;
+      const toggle = document.getElementById("nav_toggle");
+      const navMenu = document.getElementById("nav_menu");
+      const navLinks = document.querySelectorAll(".nav_link");
+
+      if (toggle && navMenu) {
+        toggle.addEventListener("click", () => navMenu.classList.toggle("show"));
+      }
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.forEach((n) => n.classList.remove("active"));
+          link.classList.add("active");
+          if (navMenu) navMenu.classList.remove("show");
+        });
+      });
+
+      const sections = document.querySelectorAll("section[id]");
+      const progressEl = document.getElementById("scroll_progress");
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressEl && docHeight > 0) progressEl.style.width = `${Math.min(100, (scrollY / docHeight) * 100)}%`;
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 130;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute("id");
+          const activeLink = document.querySelector(`.nav_link[href="#${id}"]`);
+          if (activeLink && scrollY >= top && scrollY < top + height) {
+            navLinks.forEach((n) => n.classList.remove("active"));
+            activeLink.classList.add("active");
+          }
+        });
+      }, { passive: true });
+
+      const themeBtn = document.getElementById("theme_toggle");
+      const themeIcon = document.getElementById("theme_icon");
+      const savedTheme = localStorage.getItem("vk_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      if (themeIcon) themeIcon.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("vk_theme", next);
+          if (themeIcon) themeIcon.textContent = next === "dark" ? "☀️" : "🌙";
+        });
+      }
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+      const cursorGlow = document.getElementById("cursor_glow");
+      if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
+        window.addEventListener("mousemove", (e) => {
+          cursorGlow.style.left = `${e.clientX}px`;
+          cursorGlow.style.top = `${e.clientY}px`;
+        }, { passive: true });
+      }
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      };
+
+      const typingEl = document.getElementById("hero_typing");
+      if (typingEl && data.profile.roles.length) {
+        let roleIdx = 0, charIdx = 0, deleting = false;
+        const tick = () => {
+          const current = data.profile.roles[roleIdx];
+          typingEl.textContent = `> ${current.slice(0, charIdx)}${charIdx % 2 === 0 ? "_" : ""}`;
+          if (!deleting && charIdx < current.length) { charIdx++; setTimeout(tick, 55); }
+          else if (!deleting) { deleting = true; setTimeout(tick, 1700); }
+          else if (charIdx > 0) { charIdx--; setTimeout(tick, 28); }
+          else { deleting = false; roleIdx = (roleIdx + 1) % data.profile.roles.length; setTimeout(tick, 320); }
+        };
+        tick();
+      }
+
+      const termOut = document.getElementById("terminal_output");
+      const termForm = document.getElementById("terminal_form");
+      const termInput = document.getElementById("terminal_input");
+      const termChips = document.getElementById("terminal_chips");
+      const focusBtn = document.getElementById("focus_terminal_btn");
+
+      const appendLine = (text, cls = "") => {
+        if (!termOut) return;
+        const div = document.createElement("div");
+        div.className = `term-line ${cls}`.trim();
+        div.textContent = text;
+        termOut.appendChild(div);
+        termOut.scrollTop = termOut.scrollHeight;
+      };
+
+      const runCommand = (rawCmd) => {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+        appendLine(`vicky@jarvis:~$ ${cmd}`, "term-prompt");
+        if (cmd === "clear") { if (termOut) termOut.innerHTML = ""; return; }
+        const entry = data.terminalCommands[cmd];
+        if (!entry) { appendLine(`Unknown command "${cmd}". Try: about, experience, growfarm, jarvis, skills, certs, contact, clear`, "term-muted"); return; }
+        appendLine(entry.tool, "term-tool");
+        entry.lines.forEach((line) => appendLine(line));
+      };
+
+      if (termForm && termInput) {
+        termForm.addEventListener("submit", (e) => { e.preventDefault(); runCommand(termInput.value); termInput.value = ""; });
+      }
+      if (termChips) {
+        termChips.addEventListener("click", (e) => { const btn = e.target.closest("[data-cmd]"); if (btn) runCommand(btn.getAttribute("data-cmd")); });
+      }
+      const focusTerminal = () => { if (!termInput) return; termInput.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => termInput.focus(), 250); };
+      if (focusBtn) focusBtn.addEventListener("click", focusTerminal);
+      window.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); focusTerminal(); } });
+
+      const cropPills = document.getElementById("crop_pills");
+      if (cropPills) {
+        cropPills.addEventListener("click", (e) => {
+          const pill = e.target.closest("[data-crop]");
+          if (!pill) return;
+          cropPills.querySelectorAll(".crop-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          const c = data.growfarmCrops[pill.getAttribute("data-crop")];
+          if (!c) return;
+          document.getElementById("gf_zone").textContent = c.zone;
+          document.getElementById("gf_day").textContent = c.day;
+          document.getElementById("gf_temp").textContent = c.temp;
+          document.getElementById("gf_humidity").textContent = c.humidity;
+          document.getElementById("gf_par").textContent = c.par;
+          document.getElementById("gf_flow").textContent = `${c.flow} · ${c.buyback}`;
+          document.getElementById("bar_irrigation").style.width = `${c.irrigation}%`;
+          document.getElementById("pct_irrigation").textContent = `${c.irrigation}%`;
+          document.getElementById("bar_misting").style.width = `${c.misting}%`;
+          document.getElementById("pct_misting").textContent = `${c.misting}%`;
+          document.getElementById("bar_lights").style.width = `${c.lights}%`;
+          document.getElementById("pct_lights").textContent = `${c.lights}%`;
+        });
+      }
+
+      const projectsGrid = document.getElementById("projects_grid");
+      const projectFilters = document.getElementById("project_filters");
+      const renderProjects = (filter = "all") => {
+        if (!projectsGrid) return;
+        const list = filter === "all" ? data.projects : data.projects.filter((p) => p.category === filter);
+        projectsGrid.innerHTML = list.map((p) => `
+          <article class="project-card">
+            <div>
+              <div class="project-top">
+                <div class="project-icon">${p.icon}</div>
+                <span class="star-badge">${p.stars}</span>
+              </div>
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-desc">${p.description}</p>
+            </div>
+            <div>
+              <div class="tag-list" style="margin-bottom: 0.9rem;">
+                ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+              <div class="project-links">
+                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
+                ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="project-link" style="color: var(--accent-leaf);">Live Site</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `).join("");
+      };
+      renderProjects("all");
+      if (projectFilters) {
+        projectFilters.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-filter]");
+          if (!btn) return;
+          projectFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderProjects(btn.getAttribute("data-filter"));
+        });
+      }
+
+      const skillsGrid = document.getElementById("skills_grid");
+      if (skillsGrid) {
+        skillsGrid.innerHTML = data.skills.map((group) => `
+          <div class="card">
+            <h3 class="skill-group-title"><span>${group.icon}</span><span>${group.group}</span></h3>
+            <div class="skill-pills">${group.items.map((item) => `<span class="skill-pill">${item}</span>`).join("")}</div>
+          </div>
+        `).join("");
+      }
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy");
+          try { await navigator.clipboard.writeText(text); showToast(`Copied: ${text}`); }
+          catch { showToast(text); }
+        });
+      });
+
+      const contactForm = document.getElementById("contact_form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("contact_name").value.trim();
+          const email = document.getElementById("contact_email").value.trim();
+          const message = document.getElementById("contact_message").value.trim();
+          window.location.href = `mailto:${data.profile.email}?subject=${encodeURIComponent(`Portfolio Inquiry from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+          showToast("Opening your email client...");
+        });
+      }
+    </script>
   </body>
 </html>
